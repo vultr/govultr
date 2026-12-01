@@ -69,7 +69,7 @@ type InstanceServiceHandler struct {
 // Instance represents a VPS
 type Instance struct {
 	ID               string           `json:"id"`
-	Os               string           `json:"os"`
+	OS               string           `json:"os"`
 	RAM              int              `json:"ram"`
 	Disk             int              `json:"disk"`
 	Plan             string           `json:"plan"`
@@ -91,7 +91,7 @@ type Instance struct {
 	Label            string           `json:"label"`
 	InternalIP       string           `json:"internal_ip"`
 	KVM              string           `json:"kvm"`
-	OsID             int              `json:"os_id"`
+	OSID             int              `json:"os_id"`
 	AppID            int              `json:"app_id"`
 	ImageID          string           `json:"image_id"`
 	SnapshotID       string           `json:"snapshot_id"`
@@ -225,7 +225,7 @@ type InstanceCreateReq struct {
 	Plan              string   `json:"plan,omitempty"`
 	Label             string   `json:"label,omitempty"`
 	Tags              []string `json:"tags"`
-	OsID              int      `json:"os_id,omitempty"`
+	OSID              int      `json:"os_id,omitempty"`
 	ISOID             string   `json:"iso_id,omitempty"`
 	AppID             int      `json:"app_id,omitempty"`
 	ImageID           string   `json:"image_id,omitempty"`
@@ -256,7 +256,7 @@ type InstanceUpdateReq struct {
 	Plan            string   `json:"plan,omitempty"`
 	Label           string   `json:"label,omitempty"`
 	Tags            []string `json:"tags"`
-	OsID            int      `json:"os_id,omitempty"`
+	OSID            int      `json:"os_id,omitempty"`
 	AppID           int      `json:"app_id,omitempty"`
 	ImageID         string   `json:"image_id,omitempty"`
 	EnableIPv6      *bool    `json:"enable_ipv6,omitempty"`
