@@ -262,7 +262,7 @@ type InstanceCreateReq struct {
 type InstanceUpdateReq struct {
 	Plan                string   `json:"plan,omitempty"`
 	Label               string   `json:"label,omitempty"`
-	Tags                []string `json:"tags,omitempty"`
+	Tags                []string `json:"tags"`
 	OSID                int      `json:"os_id,omitempty"`
 	AppID               int      `json:"app_id,omitempty"`
 	ImageID             string   `json:"image_id,omitempty"`
