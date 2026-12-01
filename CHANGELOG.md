@@ -1,4 +1,20 @@
 # Change Log
+## [3.35.0](https://github.com/vultr/govultr/compare/v3.34.0...v3.35.0) (2026-12-01)
+### Enhancements
+* Bare Metal Server: Add missing data fields [PR 496](https://github.com/vultr/govultr/pull/496)
+* Bare Metal Server: Add missing create request VPC fields [PR 496](https://github.com/vultr/govultr/pull/496)
+* Bare Metal Server: Rename/format some field names to conform with go style [PR 496](https://github.com/vultr/govultr/pull/496)
+* Instance: Add missing data fields [PR 497](https://github.com/vultr/govultr/pull/497)
+* Instance: Add memory backing update request field[PR 497](https://github.com/vultr/govultr/pull/497)
+* Instance: Rename/format some field names to conform with go style [PR 497](https://github.com/vultr/govultr/pull/497)
+* VPN: Add new VPN support [PR 499](https://github.com/vultr/govultr/pull/499)
+
+### Bug Fixes
+* GoVultr: Fix DoWithContext JSON error parsing [PR 493](https://github.com/vultr/govultr/pull/493)
+
+### Documentation
+* Database: Add missing database services go doc [PR 494](https://github.com/vultr/govultr/pull/494)
+
 ## [3.34.0](https://github.com/vultr/govultr/compare/v3.33.2...v.3.34.0) (2026-11-04)
 ### Enhancements
 * Bare Metal Server: Add VPC information [PR 481](https://github.com/vultr/govultr/pull/481)
