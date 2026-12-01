@@ -101,7 +101,7 @@ func TestBareMetalServerServiceHandler_Create(t *testing.T) {
 }`))
 
 	options := &BareMetalCreate{
-		StartupScriptID: "1",
+		ScriptID:        "1",
 		Region:          "ewr",
 		Plan:            "vbm-4c-32gb",
 		SnapshotID:      "1",
@@ -114,7 +114,7 @@ func TestBareMetalServerServiceHandler_Create(t *testing.T) {
 		Hostname:        "test",
 		Tags:            []string{"my tag"},
 		ReservedIPv4:    "111.111.111.111",
-		PersistentPxe:   BoolToBoolPtr(true),
+		PersistentPXE:   BoolToBoolPtr(true),
 	}
 
 	bm, _, err := client.BareMetalServer.Create(ctx, options)
