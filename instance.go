@@ -68,39 +68,46 @@ type InstanceServiceHandler struct {
 
 // Instance represents a VPS
 type Instance struct {
-	ID               string           `json:"id"`
-	Os               string           `json:"os"`
-	RAM              int              `json:"ram"`
-	Disk             int              `json:"disk"`
-	Plan             string           `json:"plan"`
-	MainIP           string           `json:"main_ip"`
-	VPCOnly          bool             `json:"vpc_only"`
-	VCPUCount        int              `json:"vcpu_count"`
-	Region           string           `json:"region"`
-	DefaultPassword  string           `json:"default_password,omitempty"`
-	DateCreated      string           `json:"date_created"`
-	Status           string           `json:"status"`
-	AllowedBandwidth int              `json:"allowed_bandwidth"`
-	NetmaskV4        string           `json:"netmask_v4"`
-	GatewayV4        string           `json:"gateway_v4"`
-	PowerStatus      string           `json:"power_status"`
-	ServerStatus     string           `json:"server_status"`
-	V6Network        string           `json:"v6_network"`
-	V6MainIP         string           `json:"v6_main_ip"`
-	V6NetworkSize    int              `json:"v6_network_size"`
-	Label            string           `json:"label"`
-	InternalIP       string           `json:"internal_ip"`
-	KVM              string           `json:"kvm"`
-	OsID             int              `json:"os_id"`
-	AppID            int              `json:"app_id"`
-	ImageID          string           `json:"image_id"`
-	SnapshotID       string           `json:"snapshot_id"`
-	FirewallGroupID  string           `json:"firewall_group_id"`
-	Features         []string         `json:"features"`
-	Hostname         string           `json:"hostname"`
-	Tags             []string         `json:"tags"`
-	UserScheme       string           `json:"user_scheme"`
-	VPCs             []VPCNetworkInfo `json:"vpcs"`
+	ID                  string           `json:"id"`
+	OS                  string           `json:"os"`
+	RAM                 int              `json:"ram"`
+	Disk                int              `json:"disk"`
+	Plan                string           `json:"plan"`
+	MainIP              string           `json:"main_ip"`
+	InternalIP          string           `json:"internal_ip"`
+	VPCOnly             bool             `json:"vpc_only"`
+	VCPUCount           int8             `json:"vcpu_count"`
+	Region              string           `json:"region"`
+	DefaultPassword     string           `json:"default_password"`
+	DateCreated         string           `json:"date_created"`
+	Status              string           `json:"status"`
+	AllowedBandwidth    int32            `json:"allowed_bandwidth"`
+	NetmaskV4           string           `json:"netmask_v4"`
+	GatewayV4           string           `json:"gateway_v4"`
+	PowerStatus         string           `json:"power_status"`
+	ServerStatus        string           `json:"server_status"`
+	LockReason          string           `json:"lock_reason"`
+	V6Network           string           `json:"v6_network"`
+	V6MainIP            string           `json:"v6_main_ip"`
+	V6NetworkSize       int              `json:"v6_network_size"`
+	Label               string           `json:"label"`
+	KVM                 string           `json:"kvm"`
+	OSID                int              `json:"os_id"`
+	AppID               int              `json:"app_id"`
+	IsOSEOL             bool             `json:"is_os_eol"`
+	IsAppEOL            bool             `json:"is_app_eol"`
+	ImageID             string           `json:"image_id"`
+	SnapshotID          string           `json:"snapshot_id"`
+	FirewallGroupID     string           `json:"firewall_group_id"`
+	Features            []string         `json:"features"`
+	Hostname            string           `json:"hostname"`
+	Tags                []string         `json:"tags"`
+	UserScheme          string           `json:"user_scheme"`
+	VPCs                []VPCNetworkInfo `json:"vpcs"`
+	EnableMemoryBacking string           `json:"enable_memorybacking"`
+	VKEClusterID        string           `json:"vke_cluster_id"`
+	VKEClusterLabel     string           `json:"vke_cluster_label"`
+	MaxExtraIPV4        int8             `json:"max_extra_ipv4"`
 }
 
 type instanceBase struct {
@@ -225,7 +232,7 @@ type InstanceCreateReq struct {
 	Plan              string   `json:"plan,omitempty"`
 	Label             string   `json:"label,omitempty"`
 	Tags              []string `json:"tags"`
-	OsID              int      `json:"os_id,omitempty"`
+	OSID              int      `json:"os_id,omitempty"`
 	ISOID             string   `json:"iso_id,omitempty"`
 	AppID             int      `json:"app_id,omitempty"`
 	ImageID           string   `json:"image_id,omitempty"`
@@ -244,7 +251,7 @@ type InstanceCreateReq struct {
 	Backups         string                `json:"backups,omitempty"`
 	DDOSProtection  *bool                 `json:"ddos_protection,omitempty"`
 	UserData        string                `json:"user_data,omitempty"`
-	ReservedIPv4    string                `json:"reserved_ipv4,omitempty"`
+	ReservedIPV4    string                `json:"reserved_ipv4,omitempty"`
 	ActivationEmail *bool                 `json:"activation_email,omitempty"`
 	UserScheme      string                `json:"user_scheme,omitempty"`
 	AppVariables    map[string]string     `json:"app_variables,omitempty"`
@@ -253,21 +260,22 @@ type InstanceCreateReq struct {
 
 // InstanceUpdateReq struct used to update an instance.
 type InstanceUpdateReq struct {
-	Plan            string   `json:"plan,omitempty"`
-	Label           string   `json:"label,omitempty"`
-	Tags            []string `json:"tags"`
-	OsID            int      `json:"os_id,omitempty"`
-	AppID           int      `json:"app_id,omitempty"`
-	ImageID         string   `json:"image_id,omitempty"`
-	EnableIPv6      *bool    `json:"enable_ipv6,omitempty"`
-	EnableVPC       *bool    `json:"enable_vpc,omitempty"`
-	AttachVPC       []string `json:"attach_vpc,omitempty"`
-	DetachVPC       []string `json:"detach_vpc,omitempty"`
-	Backups         string   `json:"backups,omitempty"`
-	DDOSProtection  *bool    `json:"ddos_protection"`
-	UserData        *string  `json:"user_data,omitempty"`
-	FirewallGroupID string   `json:"firewall_group_id,omitempty"`
-	UserScheme      string   `json:"user_scheme,omitempty"`
+	Plan                string   `json:"plan,omitempty"`
+	Label               string   `json:"label,omitempty"`
+	Tags                []string `json:"tags,omitempty"`
+	OSID                int      `json:"os_id,omitempty"`
+	AppID               int      `json:"app_id,omitempty"`
+	ImageID             string   `json:"image_id,omitempty"`
+	EnableIPv6          *bool    `json:"enable_ipv6,omitempty"`
+	EnableVPC           *bool    `json:"enable_vpc,omitempty"`
+	AttachVPC           []string `json:"attach_vpc,omitempty"`
+	DetachVPC           []string `json:"detach_vpc,omitempty"`
+	Backups             string   `json:"backups,omitempty"`
+	DDOSProtection      *bool    `json:"ddos_protection,omitempty"`
+	UserData            *string  `json:"user_data,omitempty"`
+	FirewallGroupID     string   `json:"firewall_group_id,omitempty"`
+	UserScheme          string   `json:"user_scheme,omitempty"`
+	EnableMemoryBacking string   `json:"enable_memorybacking,omitempty"`
 }
 
 // ReinstallReq struct used to allow changes during a reinstall
