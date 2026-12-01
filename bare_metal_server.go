@@ -49,55 +49,67 @@ type BareMetalServerServiceHandler struct {
 
 // BareMetalServer represents a Bare Metal server on Vultr
 type BareMetalServer struct {
-	ID              string           `json:"id"`
-	Os              string           `json:"os"`
-	RAM             string           `json:"ram"`
-	Disk            string           `json:"disk"`
-	MainIP          string           `json:"main_ip"`
-	CPUCount        int              `json:"cpu_count"`
-	Region          string           `json:"region"`
-	DefaultPassword string           `json:"default_password"`
-	DateCreated     string           `json:"date_created"`
-	Status          string           `json:"status"`
-	PowerStatus     string           `json:"power_status"`
-	NetmaskV4       string           `json:"netmask_v4"`
-	GatewayV4       string           `json:"gateway_v4"`
-	Plan            string           `json:"plan"`
-	V6Network       string           `json:"v6_network"`
-	V6MainIP        string           `json:"v6_main_ip"`
-	V6NetworkSize   int              `json:"v6_network_size"`
-	MacAddress      int64            `json:"mac_address"`
-	Label           string           `json:"label"`
-	OsID            int              `json:"os_id"`
-	AppID           int              `json:"app_id"`
-	ImageID         string           `json:"image_id"`
-	SnapshotID      string           `json:"snapshot_id"`
-	Features        []string         `json:"features"`
-	Tags            []string         `json:"tags"`
-	UserScheme      string           `json:"user_scheme"`
-	VPC             []VPCNetworkInfo `json:"vpcs"`
-	VSerial         string           `json:"vserial"`
+	ID               string           `json:"id"`
+	Os               string           `json:"os"`
+	RAM              string           `json:"ram"`
+	Disk             string           `json:"disk"`
+	MainIP           string           `json:"main_ip"`
+	InternalIP       string           `json:"internal_ip"`
+	CPUCount         int              `json:"cpu_count"`
+	Region           string           `json:"region"`
+	DefaultPassword  string           `json:"default_password"`
+	DateCreated      string           `json:"date_created"`
+	Status           string           `json:"status"`
+	PowerStatus      string           `json:"power_status"`
+	NetmaskV4        string           `json:"netmask_v4"`
+	GatewayV4        string           `json:"gateway_v4"`
+	Plan             string           `json:"plan"`
+	V6Network        string           `json:"v6_network"`
+	V6MainIP         string           `json:"v6_main_ip"`
+	V6NetworkSize    int              `json:"v6_network_size"`
+	MacAddress       int64            `json:"mac_address"`
+	Label            string           `json:"label"`
+	OsID             int              `json:"os_id"`
+	AppID            int              `json:"app_id"`
+	IsOSEOL          bool             `json:"is_os_eol"`
+	IsAppEOL         bool             `json:"is_app_eol"`
+	ImageID          string           `json:"image_id"`
+	SnapshotID       string           `json:"snapshot_id"`
+	SnapshotName     string           `json:"snapshot_name"`
+	Features         []string         `json:"features"`
+	Tags             []string         `json:"tags"`
+	UserScheme       string           `json:"user_scheme"`
+	Hostname         string           `json:"hostname"`
+	VPC              []VPCNetworkInfo `json:"vpcs"`
+	VSerial          string           `json:"vserial"`
+	KVM              string           `json:"kvm"`
+	RescueMode       bool             `json:"rescue_mode"`
+	MDiskMode        string           `json:"mdisk_mode"`
+	AllowedBandwidth int32            `json:"allowed_bandwidth"`
+	PendingCharges   float32          `json:"pending_charges"`
 }
 
 // BareMetalCreate represents the optional parameters that can be set when creating a Bare Metal server
 type BareMetalCreate struct {
 	Region          string            `json:"region"`
 	Plan            string            `json:"plan"`
-	OsID            int               `json:"os_id,omitempty"`
-	StartupScriptID string            `json:"script_id,omitempty"`
+	OSID            int               `json:"os_id,omitempty"`
+	ScriptID        string            `json:"script_id,omitempty"`
 	SnapshotID      string            `json:"snapshot_id,omitempty"`
+	AppID           int               `json:"app_id,omitempty"`
+	ImageID         string            `json:"image_id,omitempty"`
 	EnableIPv6      *bool             `json:"enable_ipv6,omitempty"`
 	Label           string            `json:"label,omitempty"`
 	SSHKeyIDs       []string          `json:"sshkey_id,omitempty"`
-	AppID           int               `json:"app_id,omitempty"`
-	ImageID         string            `json:"image_id,omitempty"`
 	UserData        string            `json:"user_data,omitempty"`
 	ActivationEmail *bool             `json:"activation_email,omitempty"`
 	Hostname        string            `json:"hostname,omitempty"`
-	MdiskMode       string            `json:"mdisk_mode,omitempty"`
+	MDiskMode       string            `json:"mdisk_mode,omitempty"`
 	ReservedIPv4    string            `json:"reserved_ipv4,omitempty"`
-	PersistentPxe   *bool             `json:"persistent_pxe,omitempty"`
 	IPXEChainURL    string            `json:"ipxe_chain_url,omitempty"`
+	PersistentPXE   *bool             `json:"persistent_pxe,omitempty"`
+	AttachVPC       []string          `json:"attach_vpc,omitempty"`
+	EnableVPC       bool              `json:"enable_vpc,omitempty"`
 	Tags            []string          `json:"tags,omitempty"`
 	UserScheme      string            `json:"user_scheme,omitempty"`
 	AppVariables    map[string]string `json:"app_variables,omitempty"`
@@ -105,14 +117,14 @@ type BareMetalCreate struct {
 
 // BareMetalUpdate represents the optional parameters that can be set when updating a Bare Metal server
 type BareMetalUpdate struct {
-	OsID         int      `json:"os_id,omitempty"`
-	EnableIPv6   *bool    `json:"enable_ipv6,omitempty"`
+	UserData     *string  `json:"user_data,omitempty"`
 	Label        string   `json:"label,omitempty"`
+	OSID         int      `json:"os_id,omitempty"`
 	AppID        int      `json:"app_id,omitempty"`
 	ImageID      string   `json:"image_id,omitempty"`
-	UserData     *string  `json:"user_data,omitempty"`
+	EnableIPv6   *bool    `json:"enable_ipv6,omitempty"`
 	IPXEChainURL string   `json:"ipxe_chain_url,omitempty"`
-	MdiskMode    string   `json:"mdisk_mode,omitempty"`
+	MDiskMode    string   `json:"mdisk_mode,omitempty"`
 	Tags         []string `json:"tags,omitempty"`
 	UserScheme   string   `json:"user_scheme,omitempty"`
 }
