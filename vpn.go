@@ -108,7 +108,7 @@ type VPNEndpointConfig struct {
 type VPNEndpointReq struct {
 	Label         string                    `json:"label"`
 	IPAddress     string                    `json:"ip_address,omitempty"`
-	RemoteSubnets []VPNEndpointRemoteSubnet `json:"remote_subnets,omitemtpy"`
+	RemoteSubnets []VPNEndpointRemoteSubnet `json:"remote_subnets,omitempty"`
 	PreSharedKey  string                    `json:"pre_shared_key,omitempty"`
 }
 
@@ -195,7 +195,7 @@ func (h *VPNServiceHandler) Delete(ctx context.Context, vpnID string) error {
 }
 
 // List retrieves all VPNs.
-func (h *VPNServiceHandler) List(ctx context.Context, options *ListOptions) ([]VPN, *Meta, *http.Response, error) {
+func (h *VPNServiceHandler) List(ctx context.Context, options *ListOptions) ([]VPN, *Meta, *http.Response, error) { //nolint:dupl
 	req, errReq := h.client.NewRequest(ctx, http.MethodGet, vpnPath, nil)
 	if errReq != nil {
 		return nil, nil, nil, errReq
@@ -218,7 +218,7 @@ func (h *VPNServiceHandler) List(ctx context.Context, options *ListOptions) ([]V
 }
 
 // CreateEndpoint sends a create request for a VPN endpoint.
-func (h *VPNServiceHandler) CreateEndpoint(ctx context.Context, vpnID string, endpointReq *VPNEndpointReq) (*VPNEndpoint, *http.Response, error) {
+func (h *VPNServiceHandler) CreateEndpoint(ctx context.Context, vpnID string, endpointReq *VPNEndpointReq) (*VPNEndpoint, *http.Response, error) { //nolint:lll
 	path := fmt.Sprintf("%s/%s/endpoints", vpnPath, vpnID)
 
 	req, errReq := h.client.NewRequest(ctx, http.MethodPost, path, endpointReq)
@@ -254,7 +254,7 @@ func (h *VPNServiceHandler) GetEndpoint(ctx context.Context, vpnID, endpointID s
 }
 
 // UpdateEndpoint sends an update request for a VPN endpoint.
-func (h *VPNServiceHandler) UpdateEndpoint(ctx context.Context, vpnID, endpointID string, vpnReq *VPNEndpointReq) (*VPNEndpoint, *http.Response, error) {
+func (h *VPNServiceHandler) UpdateEndpoint(ctx context.Context, vpnID, endpointID string, vpnReq *VPNEndpointReq) (*VPNEndpoint, *http.Response, error) { //nolint:lll
 	path := fmt.Sprintf("%s/%s/endpoints/%s", vpnPath, vpnID, endpointID)
 
 	req, errReq := h.client.NewRequest(ctx, http.MethodPut, path, vpnReq)
@@ -288,7 +288,7 @@ func (h *VPNServiceHandler) DeleteEndpoint(ctx context.Context, vpnID, endpointI
 }
 
 // ListEndpoints retrieves all VPN endpoints.
-func (h *VPNServiceHandler) ListEndpoints(ctx context.Context, vpnID string, options *ListOptions) ([]VPNEndpoint, *Meta, *http.Response, error) {
+func (h *VPNServiceHandler) ListEndpoints(ctx context.Context, vpnID string, options *ListOptions) ([]VPNEndpoint, *Meta, *http.Response, error) { //nolint:lll,dupl
 	path := fmt.Sprintf("%s/%s/endpoints", vpnPath, vpnID)
 
 	req, errReq := h.client.NewRequest(ctx, http.MethodGet, path, nil)
@@ -313,7 +313,7 @@ func (h *VPNServiceHandler) ListEndpoints(ctx context.Context, vpnID string, opt
 }
 
 // GetEndpointConfigFile retrieves the config file used to connect to a VPN endpoint.
-func (h *VPNServiceHandler) GetEndpointConfigFile(ctx context.Context, vpnID, endpointID string) (*VPNEndpointConfigFile, *http.Response, error) {
+func (h *VPNServiceHandler) GetEndpointConfigFile(ctx context.Context, vpnID, endpointID string) (*VPNEndpointConfigFile, *http.Response, error) { //nolint:lll
 	path := fmt.Sprintf("%s/%s/endpoints/%s/config", vpnPath, vpnID, endpointID)
 
 	req, errReq := h.client.NewRequest(ctx, http.MethodGet, path, nil)
