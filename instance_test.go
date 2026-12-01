@@ -84,7 +84,7 @@ func TestInstanceServiceHandler_List(t *testing.T) {
 	expected := []Instance{
 		{
 			ID:               "cb676a46-66fd-4dfb-b839-443f2e6c0b60",
-			Os:               "CentOS SELinux 8 x64",
+			OS:               "CentOS SELinux 8 x64",
 			RAM:              2048,
 			Disk:             55,
 			Plan:             "vc2-6c-16gb",
@@ -105,7 +105,7 @@ func TestInstanceServiceHandler_List(t *testing.T) {
 			Label:            "Example Instance",
 			InternalIP:       "",
 			KVM:              "https://console.vultr.com/subs/vps/novnc/api.php?data=00example11223344",
-			OsID:             215,
+			OSID:             215,
 			AppID:            0,
 			ImageID:          "",
 			SnapshotID:       "",
@@ -206,7 +206,7 @@ func TestInstanceServiceHandler_Get(t *testing.T) {
 
 	expected := &Instance{
 		ID:               "cb676a46-66fd-4dfb-b839-443f2e6c0b60",
-		Os:               "CentOS SELinux 8 x64",
+		OS:               "CentOS SELinux 8 x64",
 		RAM:              2048,
 		Disk:             55,
 		Plan:             "vc2-6c-16gb",
@@ -227,7 +227,7 @@ func TestInstanceServiceHandler_Get(t *testing.T) {
 		Label:            "Example Instance",
 		InternalIP:       "",
 		KVM:              "https://console.vultr.com/subs/vps/novnc/api.php?data=00example11223344",
-		OsID:             215,
+		OSID:             215,
 		AppID:            0,
 		ImageID:          "",
 		SnapshotID:       "",
@@ -297,7 +297,7 @@ func TestInstanceServiceHandler_Create(t *testing.T) {
 		Plan:     "vc2-4c-8gb",
 		Label:    "Example Instance",
 		Backups:  "enabled",
-		OsID:     215,
+		OSID:     215,
 		UserData: "QmFzZTY0IEV4YW1wbGUgRGF0YQ==",
 		Hostname: "my_hostname",
 		Tags:     []string{"a tag", "another"},
@@ -310,7 +310,7 @@ func TestInstanceServiceHandler_Create(t *testing.T) {
 
 	expected := &Instance{
 		ID:               "4f0f12e5-1f84-404f-aa84-85f431ea5ec2",
-		Os:               "CentOS 8 Stream",
+		OS:               "CentOS 8 Stream",
 		RAM:              8192,
 		Disk:             0,
 		Plan:             "vc2-4c-8gb",
@@ -331,7 +331,7 @@ func TestInstanceServiceHandler_Create(t *testing.T) {
 		Label:            "Example Instance",
 		InternalIP:       "",
 		KVM:              "https://console.vultr.com/subs/vps/novnc/api.php?data=00example11223344",
-		OsID:             215,
+		OSID:             215,
 		AppID:            0,
 		ImageID:          "",
 		SnapshotID:       "",
@@ -405,7 +405,7 @@ func TestInstanceServiceHandler_Update(t *testing.T) {
 
 	expected := &Instance{
 		ID:               "4f0f12e5-1f84-404f-aa84-85f431ea5ec2",
-		Os:               "CentOS 8 Stream",
+		OS:               "CentOS 8 Stream",
 		RAM:              8192,
 		Disk:             0,
 		Plan:             "vc2-4c-8gb",
@@ -426,7 +426,7 @@ func TestInstanceServiceHandler_Update(t *testing.T) {
 		Label:            "Example Instance",
 		InternalIP:       "",
 		KVM:              "https://console.vultr.com/subs/vps/novnc/api.php?data=00example11223344",
-		OsID:             215,
+		OSID:             215,
 		AppID:            0,
 		ImageID:          "",
 		SnapshotID:       "",
@@ -1034,7 +1034,7 @@ func TestInstanceServiceHandler_Reinstall(t *testing.T) {
 
 	expected := &Instance{
 		ID:               "4f0f12e5-1f84-404f-aa84-85f431ea5ec2",
-		Os:               "CentOS 8 Stream",
+		OS:               "CentOS 8 Stream",
 		RAM:              8192,
 		Disk:             0,
 		Plan:             "vc2-4c-8gb",
@@ -1055,7 +1055,7 @@ func TestInstanceServiceHandler_Reinstall(t *testing.T) {
 		Label:            "Example Instance",
 		InternalIP:       "",
 		KVM:              "https://console.vultr.com/subs/vps/novnc/api.php?data=00example11223344",
-		OsID:             215,
+		OSID:             215,
 		AppID:            0,
 		ImageID:          "",
 		SnapshotID:       "",
