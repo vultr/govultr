@@ -1236,3 +1236,27 @@ func TestInstanceServiceHandler_ISOStatus(t *testing.T) {
 		t.Errorf("Instance.ISOStatus returned %+v, expected %+v", iso, expected)
 	}
 }
+
+// TestInstanceServiceHandler_Get_LargeVCPUCount makes sure that a vcpu_count
+// larger than the int8 maximum (127) decodes correctly.
+func TestInstanceServiceHandler_Get_LargeVCPUCount(t *testing.T) {
+	setup()
+	defer teardown()
+
+	mux.HandleFunc("/v2/instances/cb676a46-66fd-4dfb-b839-443f2e6c0b60", testJSONResponseHandlerFunc(http.StatusOK, `
+{
+	"instance": {
+		"id": "cb676a46-66fd-4dfb-b839-443f2e6c0b60",
+		"vcpu_count": 240
+	}
+}`))
+
+	instance, _, err := client.Instance.Get(ctx, "cb676a46-66fd-4dfb-b839-443f2e6c0b60")
+	if err != nil {
+		t.Fatalf("Instance.Get returned %+v", err)
+	}
+
+	if instance.VCPUCount != 240 {
+		t.Errorf("Instance.Get returned VCPUCount %d, expected 240", instance.VCPUCount)
+	}
+}

@@ -76,7 +76,7 @@ type Instance struct {
 	MainIP              string           `json:"main_ip"`
 	InternalIP          string           `json:"internal_ip"`
 	VPCOnly             bool             `json:"vpc_only"`
-	VCPUCount           int8             `json:"vcpu_count"`
+	VCPUCount           int              `json:"vcpu_count"`
 	Region              string           `json:"region"`
 	DefaultPassword     string           `json:"default_password"`
 	DateCreated         string           `json:"date_created"`
