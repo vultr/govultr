@@ -2,8 +2,10 @@ package govultr
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
+	"strconv"
 
 	"github.com/google/go-querystring/query"
 )
@@ -54,6 +56,27 @@ type BlockStorage struct {
 	Bootable                bool    `json:"bootable"`
 }
 
+// UnmarshalJSON accepts pending_charges as either a number or a numeric string.
+func (b *BlockStorage) UnmarshalJSON(data []byte) error {
+	type blockStorage BlockStorage
+	decoded := struct {
+		*blockStorage
+		PendingCharges json.Number `json:"pending_charges"`
+	}{blockStorage: (*blockStorage)(b)}
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		return err
+	}
+	if decoded.PendingCharges == "" {
+		return nil
+	}
+	charges, err := strconv.ParseFloat(decoded.PendingCharges.String(), 32)
+	if err != nil {
+		return fmt.Errorf("invalid block storage pending_charges: %w", err)
+	}
+	b.PendingCharges = float32(charges)
+	return nil
+}
+
 // BlockStorageCreate struct is used for creating Block Storage.
 type BlockStorageCreate struct {
 	Region     string `json:"region"`
@@ -87,8 +110,45 @@ type blockStoragesBase struct {
 	Meta   *Meta          `json:"meta"`
 }
 
+// UnmarshalJSON also accepts block_subscriptions as the volume list key.
+func (b *blockStoragesBase) UnmarshalJSON(data []byte) error {
+	type blockStorages blockStoragesBase
+	decoded := struct {
+		*blockStorages
+		BlockSubscriptions json.RawMessage `json:"block_subscriptions"`
+	}{blockStorages: (*blockStorages)(b)}
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		return err
+	}
+	if b.Blocks == nil && decoded.BlockSubscriptions != nil {
+		return json.Unmarshal(decoded.BlockSubscriptions, &b.Blocks)
+	}
+	return nil
+}
+
 type blockStorageBase struct {
 	Block *BlockStorage `json:"block"`
+}
+
+// UnmarshalJSON accepts a block inside the documented wrapper or at the top level.
+func (b *blockStorageBase) UnmarshalJSON(data []byte) error {
+	var response struct {
+		Block json.RawMessage `json:"block"`
+	}
+	if err := json.Unmarshal(data, &response); err != nil {
+		return err
+	}
+	if response.Block != nil {
+		return json.Unmarshal(response.Block, &b.Block)
+	}
+	var block BlockStorage
+	if err := json.Unmarshal(data, &block); err != nil {
+		return err
+	}
+	if block.ID != "" {
+		b.Block = &block
+	}
+	return nil
 }
 
 // BlockStorageSnapshotReq represents the create and update request body for a

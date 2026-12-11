@@ -122,6 +122,35 @@ func TestBlockStorageServiceHandler_Get(t *testing.T) {
 	}
 }
 
+func TestBlockStorageServiceHandler_GetFlatResponse(t *testing.T) {
+	setup()
+	defer teardown()
+
+	mux.HandleFunc("/v2/blocks/volume-id", testJSONResponseHandlerFunc(http.StatusOK, `{
+		"id": "volume-id",
+		"region": "ewr",
+		"size_gb": 100,
+		"pending_charges": "2.50",
+		"attached_to_instance": "instance-id",
+		"mount_id": ""
+	}`))
+
+	got, _, err := client.BlockStorage.Get(ctx, "volume-id")
+	if err != nil {
+		t.Fatalf("BlockStorage.Get returned error: %v", err)
+	}
+	want := &BlockStorage{
+		ID:                 "volume-id",
+		Region:             "ewr",
+		SizeGB:             100,
+		PendingCharges:     2.5,
+		AttachedToInstance: "instance-id",
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("BlockStorage.Get returned %+v, expected %+v", got, want)
+	}
+}
+
 func TestBlockStorageServiceHandler_Update(t *testing.T) {
 	setup()
 	defer teardown()
@@ -224,6 +253,33 @@ func TestBlockStorageServiceHandler_List(t *testing.T) {
 
 	if !reflect.DeepEqual(meta, expectedMeta) {
 		t.Errorf("BlockStorage.List meta returned %+v, expected %+v", meta, expectedMeta)
+	}
+}
+
+func TestBlockStorageServiceHandler_ListBlockSubscriptions(t *testing.T) {
+	setup()
+	defer teardown()
+
+	mux.HandleFunc("/v2/blocks", testJSONResponseHandlerFunc(http.StatusOK, `{
+		"block_subscriptions": [{
+			"id": "volume-id",
+			"pending_charges": "2.50",
+			"mount_id": "ewr-example123"
+		}],
+		"meta": {"total": 2, "links": {"next": "next-page"}}
+	}`))
+
+	got, meta, _, err := client.BlockStorage.List(ctx, nil)
+	if err != nil {
+		t.Fatalf("BlockStorage.List returned error: %v", err)
+	}
+	want := []BlockStorage{{ID: "volume-id", PendingCharges: 2.5, MountID: "ewr-example123"}}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("BlockStorage.List returned %+v, expected %+v", got, want)
+	}
+	wantMeta := &Meta{Total: 2, Links: &Links{Next: "next-page"}}
+	if !reflect.DeepEqual(meta, wantMeta) {
+		t.Errorf("BlockStorage.List metadata returned %+v, expected %+v", meta, wantMeta)
 	}
 }
 
