@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"strconv"
 
 	"github.com/google/go-querystring/query"
 )
@@ -56,27 +55,6 @@ type BlockStorage struct {
 	Bootable                bool    `json:"bootable"`
 }
 
-// UnmarshalJSON accepts pending_charges as either a number or a numeric string.
-func (b *BlockStorage) UnmarshalJSON(data []byte) error {
-	type blockStorage BlockStorage
-	decoded := struct {
-		*blockStorage
-		PendingCharges json.Number `json:"pending_charges"`
-	}{blockStorage: (*blockStorage)(b)}
-	if err := json.Unmarshal(data, &decoded); err != nil {
-		return err
-	}
-	if decoded.PendingCharges == "" {
-		return nil
-	}
-	charges, err := strconv.ParseFloat(decoded.PendingCharges.String(), 32)
-	if err != nil {
-		return fmt.Errorf("invalid block storage pending_charges: %w", err)
-	}
-	b.PendingCharges = float32(charges)
-	return nil
-}
-
 // BlockStorageCreate struct is used for creating Block Storage.
 type BlockStorageCreate struct {
 	Region     string `json:"region"`
@@ -105,9 +83,30 @@ type BlockStorageDetach struct {
 	Live *bool `json:"live,omitempty"`
 }
 
+// blockStorageResponse handles alternate wire formats without changing BlockStorage's method set.
+type blockStorageResponse BlockStorage
+
+// UnmarshalJSON accepts pending_charges as either a number or a numeric string.
+func (b *blockStorageResponse) UnmarshalJSON(data []byte) error {
+	decoded := struct {
+		*BlockStorage
+		PendingCharges json.Number `json:"pending_charges"`
+	}{BlockStorage: (*BlockStorage)(b)}
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		return err
+	}
+	if decoded.PendingCharges == "" {
+		return nil
+	}
+	if err := json.Unmarshal([]byte(decoded.PendingCharges), &b.PendingCharges); err != nil {
+		return fmt.Errorf("invalid block storage pending_charges: %w", err)
+	}
+	return nil
+}
+
 type blockStoragesBase struct {
-	Blocks []BlockStorage `json:"blocks"`
-	Meta   *Meta          `json:"meta"`
+	Blocks []blockStorageResponse `json:"blocks"`
+	Meta   *Meta                  `json:"meta"`
 }
 
 // UnmarshalJSON also accepts block_subscriptions as the volume list key.
@@ -127,7 +126,7 @@ func (b *blockStoragesBase) UnmarshalJSON(data []byte) error {
 }
 
 type blockStorageBase struct {
-	Block *BlockStorage `json:"block"`
+	Block *blockStorageResponse `json:"block"`
 }
 
 // UnmarshalJSON accepts a block inside the documented wrapper or at the top level.
@@ -141,7 +140,7 @@ func (b *blockStorageBase) UnmarshalJSON(data []byte) error {
 	if response.Block != nil {
 		return json.Unmarshal(response.Block, &b.Block)
 	}
-	var block BlockStorage
+	var block blockStorageResponse
 	if err := json.Unmarshal(data, &block); err != nil {
 		return err
 	}
@@ -189,7 +188,7 @@ func (b *BlockStorageServiceHandler) Create(ctx context.Context, blockReq *Block
 		return nil, resp, err
 	}
 
-	return block.Block, resp, nil
+	return (*BlockStorage)(block.Block), resp, nil
 }
 
 // Get returns a single block storage instance based ony our blockID you provide from your Vultr Account
@@ -207,7 +206,7 @@ func (b *BlockStorageServiceHandler) Get(ctx context.Context, blockID string) (*
 		return nil, resp, err
 	}
 
-	return block.Block, resp, nil
+	return (*BlockStorage)(block.Block), resp, nil
 }
 
 // Update a block storage subscription.
@@ -235,7 +234,7 @@ func (b *BlockStorageServiceHandler) Delete(ctx context.Context, blockID string)
 }
 
 // List returns a list of all block storage instances on your Vultr Account
-func (b *BlockStorageServiceHandler) List(ctx context.Context, options *ListOptions) ([]BlockStorage, *Meta, *http.Response, error) { //nolint:dupl,lll
+func (b *BlockStorageServiceHandler) List(ctx context.Context, options *ListOptions) ([]BlockStorage, *Meta, *http.Response, error) {
 	req, err := b.client.NewRequest(ctx, http.MethodGet, blockStoragePath, nil)
 	if err != nil {
 		return nil, nil, nil, err
@@ -254,7 +253,14 @@ func (b *BlockStorageServiceHandler) List(ctx context.Context, options *ListOpti
 		return nil, nil, resp, err
 	}
 
-	return blocks.Blocks, blocks.Meta, resp, nil
+	if blocks.Blocks == nil {
+		return nil, blocks.Meta, resp, nil
+	}
+	volumes := make([]BlockStorage, len(blocks.Blocks))
+	for i := range blocks.Blocks {
+		volumes[i] = BlockStorage(blocks.Blocks[i])
+	}
+	return volumes, blocks.Meta, resp, nil
 }
 
 // Attach will link a given block storage to a given Vultr instance

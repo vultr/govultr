@@ -1,10 +1,25 @@
 package govultr
 
 import (
+	"encoding/json"
 	"net/http"
 	"reflect"
 	"testing"
 )
+
+func TestBlockStorageEmbeddedJSON(t *testing.T) {
+	const wantPendingCharges = 2.5
+	var record struct {
+		BlockStorage
+		Owner string `json:"owner"`
+	}
+	if err := json.Unmarshal([]byte(`{"id":"volume-id","owner":"team","pending_charges":2.5}`), &record); err != nil {
+		t.Fatalf("json.Unmarshal returned error: %v", err)
+	}
+	if record.ID != "volume-id" || record.Owner != "team" || record.PendingCharges != wantPendingCharges {
+		t.Errorf("json.Unmarshal did not preserve embedded and outer fields: %+v", record)
+	}
+}
 
 func TestBlockStorageServiceHandler_Create(t *testing.T) {
 	setup()
