@@ -1,4 +1,11 @@
 # Change Log
+## [3.35.1](https://github.com/vultr/govultr/compare/v3.35.0...v3.35.1) (2026-12-16)
+### Bug Fixes
+* Fix integer VCPU overflow [PR 501](https://github.com/vultr/govultr/pull/501)
+
+### New Contributors
+* @cjones-vultr made their first contribution in [501](https://github.com/vultr/govultr/pull/501)
+
 ## [3.35.0](https://github.com/vultr/govultr/compare/v3.34.0...v3.35.0) (2026-12-01)
 ### Enhancements
 * Bare Metal Server: Add missing data fields [PR 496](https://github.com/vultr/govultr/pull/496)
