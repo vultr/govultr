@@ -20,7 +20,7 @@ import (
 )
 
 const (
-	version     = "3.35.0"
+	version     = "3.35.1"
 	defaultBase = "https://api.vultr.com"
 	userAgent   = "govultr/" + version
 	rateLimit   = 500 * time.Millisecond
