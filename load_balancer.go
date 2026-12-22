@@ -49,6 +49,7 @@ type LoadBalancer struct {
 	IPV6            string           `json:"ipv6,omitempty"`
 	CNAME           string           `json:"cname,omitempty"`
 	GlobalCNAME     string           `json:"global_cname,omitempty"`
+	ReservedIPV4    string           `json:"reserved_ipv4,omitempty"`
 	Instances       []string         `json:"instances,omitempty"`
 	Nodes           int              `json:"nodes,omitempty"`
 	HealthCheck     *HealthCheck     `json:"health_check,omitempty"`
@@ -82,6 +83,7 @@ type LoadBalancerReq struct {
 	FirewallRules      []LBFirewallRule `json:"firewall_rules,omitempty"`
 	Timeout            int              `json:"timeout,omitempty"`
 	VPC                *string          `json:"vpc,omitempty"`
+	ReservedIPV4       string           `json:"reserved_ipv4,omitempty"`
 	GlobalRegions      []LBGlobalRegion `json:"global_regions,omitempty"`
 }
 
