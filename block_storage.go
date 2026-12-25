@@ -71,13 +71,13 @@ type BlockStorageUpdate struct {
 	Label  string `json:"label,omitempty"`
 }
 
-// BlockStorageAttach struct used to define if a attach should be restart the instance.
+// BlockStorageAttach struct used to define if an attach should restart the instance.
 type BlockStorageAttach struct {
 	InstanceID string `json:"instance_id"`
 	Live       *bool  `json:"live,omitempty"`
 }
 
-// BlockStorageDetach struct used to define if a detach should be restart the instance.
+// BlockStorageDetach struct used to define if a detach should restart the instance.
 type BlockStorageDetach struct {
 	Live *bool `json:"live,omitempty"`
 }
@@ -132,7 +132,7 @@ func (b *BlockStorageServiceHandler) Create(ctx context.Context, blockReq *Block
 	return block.Block, resp, nil
 }
 
-// Get returns a single block storage instance based ony our blockID you provide from your Vultr Account
+// Get returns a single block storage instance based on the blockID you provide from your Vultr Account
 func (b *BlockStorageServiceHandler) Get(ctx context.Context, blockID string) (*BlockStorage, *http.Response, error) {
 	uri := fmt.Sprintf("%s/%s", blockStoragePath, blockID)
 
