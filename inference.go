@@ -56,7 +56,7 @@ type InferenceModelUsage struct {
 	InputPrice  int    `json:"input_price"`
 }
 
-// InferenceChatByModelUsage represents granular chat usage details Serverless Inference subscription
+// InferenceChatByModelUsage represents granular chat usage details for a Serverless Inference subscription
 type InferenceChatByModelUsage struct {
 	CurrentMonth  []InferenceModelUsage `json:"current_month"`
 	PreviousMonth []InferenceModelUsage `json:"previous_month"`
@@ -97,7 +97,7 @@ type InferenceUsage struct {
 	Chat InferenceChatUsage `json:"chat"`
 }
 
-// inferenceUsageBase represents a migration status object API response for a Serverless Inference subscription
+// inferenceUsageBase represents a usage object API response for a Serverless Inference subscription
 type inferenceUsageBase struct {
 	Usage *InferenceUsage `json:"usage"`
 }
