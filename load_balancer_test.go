@@ -22,6 +22,7 @@ func TestLoadBalancerHandler_List(t *testing.T) {
 			"ipv4": "123.123.123.123",
 			"ipv6": "2001:DB8:1000::100",
 			"cname": "vlb-ebfc2020-8be8-485f-8e01-74f75b24e390.vultrlb.com",
+			"reserved_ipv4": "11111111-2222-3333-4444-555555555555",
 			"global_cname": "global-lb.example.com",
 			"generic_info": {
 				"balancing_algorithm": "roundrobin",
@@ -81,16 +82,17 @@ func TestLoadBalancerHandler_List(t *testing.T) {
 
 	expected := []LoadBalancer{
 		{
-			ID:          "ebfc2020-8be8-485f-8e01-74f75b24e390",
-			DateCreated: "2020-01-07 17:24:23",
-			Label:       "my label",
-			Status:      "active",
-			Region:      "ewr",
-			IPV6:        "2001:DB8:1000::100",
-			IPV4:        "123.123.123.123",
-			CNAME:       "vlb-ebfc2020-8be8-485f-8e01-74f75b24e390.vultrlb.com",
-			GlobalCNAME: "global-lb.example.com",
-			SSLInfo:     BoolToBoolPtr(false),
+			ID:           "ebfc2020-8be8-485f-8e01-74f75b24e390",
+			DateCreated:  "2020-01-07 17:24:23",
+			Label:        "my label",
+			Status:       "active",
+			Region:       "ewr",
+			IPV6:         "2001:DB8:1000::100",
+			IPV4:         "123.123.123.123",
+			CNAME:        "vlb-ebfc2020-8be8-485f-8e01-74f75b24e390.vultrlb.com",
+			ReservedIPV4: "11111111-2222-3333-4444-555555555555",
+			GlobalCNAME:  "global-lb.example.com",
+			SSLInfo:      BoolToBoolPtr(false),
 			ForwardingRules: []ForwardingRule{
 				{
 					RuleID:           "abcd12345",
@@ -160,6 +162,7 @@ func TestLoadBalancerHandler_Get(t *testing.T) {
 		"ipv4": "123.123.123.123",
 		"ipv6": "2001:DB8:1000::100",
 		"cname": "vlb-ebfc2020-8be8-485f-8e01-74f75b24e390.vultrlb.com",
+		"reserved_ipv4": "11111111-2222-3333-4444-555555555555",
 		"global_cname": "global-lb.example.com",
 		"generic_info": {
 			"balancing_algorithm": "roundrobin",
@@ -210,16 +213,17 @@ func TestLoadBalancerHandler_Get(t *testing.T) {
 	}
 
 	expected := &LoadBalancer{
-		ID:          "ebfc2020-8be8-485f-8e01-74f75b24e390",
-		DateCreated: "2020-01-07 17:24:23",
-		Label:       "my label",
-		Status:      "active",
-		Region:      "ewr",
-		IPV6:        "2001:DB8:1000::100",
-		IPV4:        "123.123.123.123",
-		CNAME:       "vlb-ebfc2020-8be8-485f-8e01-74f75b24e390.vultrlb.com",
-		GlobalCNAME: "global-lb.example.com",
-		SSLInfo:     BoolToBoolPtr(false),
+		ID:           "ebfc2020-8be8-485f-8e01-74f75b24e390",
+		DateCreated:  "2020-01-07 17:24:23",
+		Label:        "my label",
+		Status:       "active",
+		Region:       "ewr",
+		IPV6:         "2001:DB8:1000::100",
+		IPV4:         "123.123.123.123",
+		CNAME:        "vlb-ebfc2020-8be8-485f-8e01-74f75b24e390.vultrlb.com",
+		ReservedIPV4: "11111111-2222-3333-4444-555555555555",
+		GlobalCNAME:  "global-lb.example.com",
+		SSLInfo:      BoolToBoolPtr(false),
 		ForwardingRules: []ForwardingRule{
 			{
 				RuleID:           "abcd12345",
@@ -280,6 +284,7 @@ func TestLoadBalancerHandler_Create(t *testing.T) {
 			"ipv4": "123.123.123.123",
 			"ipv6": "2001:DB8:1000::100",
 			"cname": "vlb-ebfc2020-8be8-485f-8e01-74f75b24e390.vultrlb.com",
+			"reserved_ipv4": "11111111-2222-3333-4444-555555555555",
 			"global_cname": "",
 			"generic_info": {
 				"balancing_algorithm": "roundrobin",
@@ -339,6 +344,7 @@ func TestLoadBalancerHandler_Create(t *testing.T) {
 		SSLRedirect:        BoolToBoolPtr(false),
 		ProxyProtocol:      BoolToBoolPtr(false),
 		Nodes:              3,
+		ReservedIPV4:       "11111111-2222-3333-4444-555555555555",
 		VPC:                StringToStringPtr("8d5bdbdb-3324-4d0c-b303-03e1315e1c02"),
 		HealthCheck: &HealthCheck{
 			Protocol:           "http",
@@ -357,15 +363,16 @@ func TestLoadBalancerHandler_Create(t *testing.T) {
 	}
 
 	expected := &LoadBalancer{
-		ID:          "ebfc2020-8be8-485f-8e01-74f75b24e390",
-		DateCreated: "2020-01-07 17:24:23",
-		Label:       "my label",
-		Status:      "active",
-		Region:      "ewr",
-		IPV6:        "2001:DB8:1000::100",
-		IPV4:        "123.123.123.123",
-		CNAME:       "vlb-ebfc2020-8be8-485f-8e01-74f75b24e390.vultrlb.com",
-		SSLInfo:     BoolToBoolPtr(false),
+		ID:           "ebfc2020-8be8-485f-8e01-74f75b24e390",
+		DateCreated:  "2020-01-07 17:24:23",
+		Label:        "my label",
+		Status:       "active",
+		Region:       "ewr",
+		IPV6:         "2001:DB8:1000::100",
+		IPV4:         "123.123.123.123",
+		CNAME:        "vlb-ebfc2020-8be8-485f-8e01-74f75b24e390.vultrlb.com",
+		ReservedIPV4: "11111111-2222-3333-4444-555555555555",
+		SSLInfo:      BoolToBoolPtr(false),
 		ForwardingRules: []ForwardingRule{
 			{
 				RuleID:           "abcd123",
