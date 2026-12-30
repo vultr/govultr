@@ -14,10 +14,10 @@ jobs:
     outputs:
       msg: ${{ steps.results.outputs.content }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v6
 
       - name: Setup Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
           go-version: "1.24"
 
