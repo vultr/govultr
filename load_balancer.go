@@ -22,6 +22,11 @@ type LoadBalancerService interface {
 	DeleteSSL(ctx context.Context, lbID string) error
 	DeleteAutoSSL(ctx context.Context, lbID string) error
 
+	GetReverseDNS(ctx context.Context, lbID string) (*LoadBalancerReverseDNS, *http.Response, error)
+	UpdateReverseIPV4(ctx context.Context, lbID, domain string) error
+	AddReverseIPV6(ctx context.Context, lbID string, records []LBReverseIPV6) error
+	DeleteReverseIPV6(ctx context.Context, lbID, ip string) error
+
 	CreateForwardingRule(ctx context.Context, lbID string, rule *ForwardingRule) (*ForwardingRule, *http.Response, error)
 	GetForwardingRule(ctx context.Context, lbID string, ruleID string) (*ForwardingRule, *http.Response, error)
 	DeleteForwardingRule(ctx context.Context, lbID string, RuleID string) error
