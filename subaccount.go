@@ -3,6 +3,8 @@ package govultr
 import (
 	"context"
 	"net/http"
+
+	"github.com/google/go-querystring/query"
 )
 
 // SubAccountService is the interface to interact with sub-accounts endpoint on the Vultr API
@@ -45,12 +47,19 @@ type SubAccountReq struct {
 }
 
 // List all sub-accounts
-func (s *SubAccountServiceHandler) List(ctx context.Context, options *ListOptions) ([]SubAccount, *Meta, *http.Response, error) {
+func (s *SubAccountServiceHandler) List(ctx context.Context, options *ListOptions) ([]SubAccount, *Meta, *http.Response, error) { //nolint:lll,dupl
 	uri := "/v2/subaccounts"
 	req, err := s.client.NewRequest(ctx, http.MethodGet, uri, nil)
 	if err != nil {
 		return nil, nil, nil, err
 	}
+
+	newValues, err := query.Values(options)
+	if err != nil {
+		return nil, nil, nil, err
+	}
+
+	req.URL.RawQuery = newValues.Encode()
 
 	sas := new(subAccountsBase)
 	resp, err := s.client.DoWithContext(ctx, req, sas)

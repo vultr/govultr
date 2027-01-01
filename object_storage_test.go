@@ -254,3 +254,20 @@ func TestObjectStorageServiceHandler_RegenerateKeys(t *testing.T) {
 		t.Errorf("ObjectStorage.RegenerateKeys returned %+v, expected %+v", keys, expected)
 	}
 }
+
+func TestObjectStorageServiceHandler_ListCluster_Options(t *testing.T) {
+	setup()
+	defer teardown()
+
+	mux.HandleFunc("/v2/object-storage/clusters", func(w http.ResponseWriter, r *http.Request) {
+		if expected := "cursor=next-page&per_page=5"; r.URL.RawQuery != expected {
+			t.Errorf("ObjectStorage.ListCluster query = %q, expected %q", r.URL.RawQuery, expected)
+		}
+		testJSONResponseHandlerFunc(http.StatusOK, `{"clusters": []}`)(w, r)
+	})
+
+	options := &ListOptions{PerPage: 5, Cursor: "next-page"}
+	if _, _, _, err := client.ObjectStorage.ListCluster(ctx, options); err != nil {
+		t.Errorf("ObjectStorage.ListCluster returned %+v", err)
+	}
+}
