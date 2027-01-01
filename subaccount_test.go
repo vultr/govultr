@@ -63,6 +63,23 @@ func TestSubAccountServiceHandler_List(t *testing.T) {
 	}
 }
 
+func TestSubAccountServiceHandler_List_Options(t *testing.T) {
+	setup()
+	defer teardown()
+
+	mux.HandleFunc("/v2/subaccounts", func(w http.ResponseWriter, r *http.Request) {
+		if expected := "cursor=next-page&per_page=5"; r.URL.RawQuery != expected {
+			t.Errorf("SubAccount.List query = %q, expected %q", r.URL.RawQuery, expected)
+		}
+		testJSONResponseHandlerFunc(http.StatusOK, `{"subaccounts": []}`)(w, r)
+	})
+
+	options := &ListOptions{PerPage: 5, Cursor: "next-page"}
+	if _, _, _, err := client.SubAccount.List(ctx, options); err != nil {
+		t.Errorf("SubAccount.List returned error: %v", err)
+	}
+}
+
 func TestSubAccountServiceHandler_Create(t *testing.T) {
 	setup()
 	defer teardown()
